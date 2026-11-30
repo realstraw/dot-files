@@ -96,7 +96,7 @@ if [[ -n $TMUX ]]; then
     add-zsh-hook precmd _tmux_colorfgbg
 
     # Let tmux decide whether the ringing window is visible, even if Codex missed a focus event.
-    alias codex="codex -c tui.notification_method=bel -c tui.notification_condition=always -c 'tui.notifications=[\"agent-turn-complete\",\"approval-requested\"]'"
+    alias codex='codex -c tui.notification_method=bel -c tui.notification_condition=always'
 
     # Flag this window in the status line (see tmux-agent-attn) when a command
     # that ran TMUX_ATTN_SECONDS+ finishes while you're looking elsewhere.
