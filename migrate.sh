@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
 #
-# Migration script for machines running commit 3b79b5b or earlier.
-# Run this once after pulling, before `make install`.
-#
-# It removes files that were previously managed by link_configs.sh or
-# created manually, so that Stow can replace them with symlinks.
+# Migrate previously installed dotfiles before Stow and the JSON merge run.
 
 set -euo pipefail
 
@@ -36,5 +32,19 @@ for package in claude codex; do
         fi
     done < <(find "$config_dir" -type f)
 done
+
+# 3. Retire the directory-based Codex notifier from previously merged configs.
+if [[ -f "$HOME/.codex/hooks.json" ]]; then
+    hooks_file=$(realpath "$HOME/.codex/hooks.json")
+    hooks_tmp=$(mktemp "$hooks_file.tmp.XXXXXX")
+    trap 'rm -f "$hooks_tmp"' EXIT
+    cp -p "$hooks_file" "$hooks_tmp"
+    jq -f "$project_root/merged/remove-codex-tmux-hooks.jq" "$hooks_file" > "$hooks_tmp"
+    if [[ -s "$hooks_tmp" ]]; then
+        cp -p "$hooks_file" "$hooks_file.bak"
+        mv "$hooks_tmp" "$hooks_file"
+        echo "  Removed old tmux attention hooks from ~/.codex/hooks.json"
+    fi
+fi
 
 echo "Migration complete."
