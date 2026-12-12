@@ -249,3 +249,8 @@ complete -o nospace -C /opt/homebrew/bin/terraform terraform
 
 # Enable Zoxide
 eval "$(zoxide init zsh)"
+
+# Let Puppeteer use Vivaldi so Mermaid CLI can render diagrams without a separate browser download.
+if [[ -x /Applications/Vivaldi.app/Contents/MacOS/Vivaldi ]]; then
+    export PUPPETEER_EXECUTABLE_PATH=/Applications/Vivaldi.app/Contents/MacOS/Vivaldi
+fi
