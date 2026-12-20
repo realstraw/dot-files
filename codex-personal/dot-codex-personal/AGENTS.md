@@ -1,0 +1,1 @@
+../../codex/dot-codex/AGENTS.md

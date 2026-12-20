@@ -64,6 +64,8 @@ alias l="ls -lah"
 alias gc="git commit --verbose"
 ##
 
+alias my-codex="CODEX_HOME=~/.codex-personal codex"
+
 # # Load the theme
 # source ~/.realstraw.zsh-theme
 
