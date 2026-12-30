@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+#
+# List themes, or switch to one: theme [name]
+#
+# A theme is a directory in ~/.config/theme/themes holding one file per app.
+# App configs point at ~/.config/theme/current, so switching only moves that
+# symlink; no config file is rewritten.
+
+set -euo pipefail
+
+root="$HOME/.config/theme"
+
+if [[ $# -eq 0 ]]; then
+    current=$(readlink "$root/current" || true)
+    for dir in "$root"/themes/*/; do
+        name=$(basename "$dir")
+        [[ "$name" == "${current##*/}" ]] && echo "* $name" || echo "  $name"
+    done
+    exit
+fi
+
+name=$1
+if [[ $# -ne 1 || ! "$name" =~ ^[A-Za-z0-9_-]+$ || ! -d "$root/themes/$name" ]]; then
+    echo "Unknown theme: $* (run 'theme' to list them)" >&2
+    exit 1
+fi
+
+# ln would replace a file, or put the link inside a directory.
+if [[ -e "$root/current" && ! -L "$root/current" ]]; then
+    echo "$root/current is not a symlink; move it away first" >&2
+    exit 1
+fi
+ln -sfn "themes/$name" "$root/current"
+
+# Reload only the theme, leaving other tmux settings as they are.
+if tmux has-session 2>/dev/null; then
+    tmux source-file "$HOME/.tmux/theme.conf" || echo "tmux: reload failed" >&2
+fi
+
+# With borders already running, this updates it and returns.
+if pgrep -xq borders; then
+    "$HOME/.config/borders/bordersrc" || echo "borders: reload failed" >&2
+fi
+
+# Ghostty reloads its config on SIGUSR2.
+pkill -USR2 -x ghostty || true
+
+echo "Switched to $name."
+echo "aerc: press ,d or ,l. Neovim: restart, or wait for the next light/dark change."

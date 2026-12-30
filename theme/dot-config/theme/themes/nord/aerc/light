@@ -2,10 +2,9 @@
 #
 # aerc nord-light styleset
 #
-# Light counterpart to the `nord` styleset. Loaded automatically when macOS is
-# in light appearance (see [hooks].aerc-startup in aerc.conf). Base colors are
+# Light counterpart to the `dark` styleset, loaded with ,l. Base colors are
 # left as terminal defaults (dark text on a light background); only accents are
-# overridden. Accent choices match tmux/dot-tmux/themes/nord-light.conf so the
+# overridden. Accent choices match this theme's tmux.conf so the
 # whole stack stays consistent:
 #   status  #D8DEE9 / #2E3440   active pill  #5E81AC / #ECEFF4   accent #5E81AC
 #
