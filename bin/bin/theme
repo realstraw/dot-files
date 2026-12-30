@@ -25,6 +25,11 @@ if [[ $# -ne 1 || ! "$name" =~ ^[A-Za-z0-9_-]+$ || ! -d "$root/themes/$name" ]];
     exit 1
 fi
 
+# ln would replace a file, or put the link inside a directory.
+if [[ -e "$root/current" && ! -L "$root/current" ]]; then
+    echo "$root/current is not a symlink; move it away first" >&2
+    exit 1
+fi
 ln -sfn "themes/$name" "$root/current"
 
 # Reload only the theme, leaving other tmux settings as they are.
