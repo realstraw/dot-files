@@ -1,4 +1,4 @@
-no_fold_packages := aerospace ghostty ack zsh ctags edit git yabai input sbt skhd vrapper kitty starship idea yanky-borders zellij neovide claude codex codex-personal bin aerc herdr
+no_fold_packages := aerospace ghostty ack zsh ctags edit git yabai input sbt skhd vrapper kitty starship idea yanky-borders zellij neovide claude codex codex-personal bin aerc herdr theme
 fold_packages := tmux alacritty
 
 packages := $(no_fold_packages) $(fold_packages)
@@ -22,6 +22,7 @@ link:
 	for p in $(fold_packages); do \
 		stow -t $(HOME) --dotfiles $$p; \
 	done
+	[ -e $(HOME)/.config/theme/current ] || ln -sfn themes/nord $(HOME)/.config/theme/current
 
 # Configs that tools and other installers (devbar, aisuite) also write to, so
 # they're merged instead of symlinked: merged/dot-X/F merges into ~/.X/F.

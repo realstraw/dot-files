@@ -1,9 +1,15 @@
 #!/bin/bash
 
+# Nord is the fallback; ~/bin/theme sets current.
+for name in themes/nord current; do
+	file="$HOME/.config/theme/$name/borders.sh"
+	[[ -f "$file" ]] && source "$file"
+done
+
 options=(
 	width=5.0
-	active_color=0xff88C0D0
-	inactive_color=0xff4C566A
+	active_color=$active_color
+	inactive_color=$inactive_color
 )
 
 borders "${options[@]}"

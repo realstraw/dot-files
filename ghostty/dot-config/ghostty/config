@@ -23,13 +23,10 @@
 font-family = Hack Nerd Font Mono
 font-size = 12.0
 
-# theme = Iceberg Light
-# theme = Iceberg Dark
-# theme = Everforest Dark Hard
-# theme = Nord
-theme = light:Iceberg Light,dark:Nord
-# theme = light:Kanso Pearl,dark:Nord
-# theme = light:Builtin Solarized Light,dark:Builtin Solarized Dark
+# Nord is the fallback; ~/bin/theme sets current. Both load after this file, in
+# order, so they override any theme here.
+config-file = ?~/.config/theme/themes/nord/ghostty.conf
+config-file = ?~/.config/theme/current/ghostty.conf
 
 font-thicken = true
 cursor-style = block
