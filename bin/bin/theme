@@ -27,9 +27,9 @@ fi
 
 ln -sfn "themes/$name" "$root/current"
 
-# Reload the whole tmux config: it adds to the theme's status-right.
+# Reload only the theme, leaving other tmux settings as they are.
 if tmux has-session 2>/dev/null; then
-    tmux source-file "$HOME/.tmux.conf" || echo "tmux: reload failed" >&2
+    tmux source-file "$HOME/.tmux/theme.conf" || echo "tmux: reload failed" >&2
 fi
 
 # With borders already running, this updates it and returns.
