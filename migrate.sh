@@ -47,4 +47,16 @@ if [[ -f "$HOME/.codex/hooks.json" ]]; then
     fi
 fi
 
+# 4. Remove the old aerc styleset links, which moved to the theme package. Only
+#    broken links into the old location are removed.
+stylesets="$HOME/Library/Preferences/aerc/stylesets"
+for name in nord nord-light; do
+    target="$stylesets/$name"
+    if [[ -L "$target" && ! -e "$target" && "$(readlink "$target")" == */aerc/Library/Preferences/aerc/stylesets/"$name" ]]; then
+        echo "  Removing old link: ~/Library/Preferences/aerc/stylesets/$name"
+        rm "$target"
+    fi
+done
+rmdir "$stylesets" 2>/dev/null || true # only if empty
+
 echo "Migration complete."
