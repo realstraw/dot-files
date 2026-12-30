@@ -47,16 +47,20 @@ if [[ -f "$HOME/.codex/hooks.json" ]]; then
     fi
 fi
 
-# 4. Remove the old aerc styleset links, which moved to the theme package. Only
-#    broken links into the old location are removed.
-stylesets="$HOME/Library/Preferences/aerc/stylesets"
-for name in nord nord-light; do
-    target="$stylesets/$name"
-    if [[ -L "$target" && ! -e "$target" && "$(readlink "$target")" == */aerc/Library/Preferences/aerc/stylesets/"$name" ]]; then
-        echo "  Removing old link: ~/Library/Preferences/aerc/stylesets/$name"
-        rm "$target"
+# 4. Remove links to files that moved to the theme package. Only broken links
+#    into their old location are removed. (~/.tmux is usually a single link to the
+#    repo, but its files are linked one by one if the directory already existed.)
+while read -r target source; do
+    link="$HOME/$target"
+    if [[ -L "$link" && ! -e "$link" && "$(readlink "$link")" == */"$source" ]]; then
+        echo "  Removing old link: ~/$target"
+        rm "$link"
     fi
-done
-rmdir "$stylesets" 2>/dev/null || true # only if empty
+done <<'EOF'
+Library/Preferences/aerc/stylesets/nord aerc/Library/Preferences/aerc/stylesets/nord
+Library/Preferences/aerc/stylesets/nord-light aerc/Library/Preferences/aerc/stylesets/nord-light
+.tmux/themes/nord.conf tmux/dot-tmux/themes/nord.conf
+EOF
+rmdir "$HOME/Library/Preferences/aerc/stylesets" 2>/dev/null || true # only if empty
 
 echo "Migration complete."
