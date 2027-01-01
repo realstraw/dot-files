@@ -1,0 +1,77 @@
+# vim: ft=dosini
+#
+# aerc solarized light styleset
+#
+# Light counterpart to the `dark` styleset, loaded with ,l.
+#
+
+*.default=true
+*.normal=true
+
+header.bold=true
+
+*error.bold=true
+error.fg=red
+warning.fg=yellow
+success.fg=green
+
+completion_pill.reverse=true
+completion_description.dim=true
+
+border.fg = #93a1a1
+
+selector_focused.reverse=true
+selector_chooser.bold=true
+
+# Colors: Solarized (light)
+
+# Strong blue selection bar with light text, matching the tmux current pill.
+*.selected.bg=#268bd2
+*.selected.fg=#fdf6e3
+
+title.fg=#fdf6e3
+title.bg=#268bd2
+title.bold=true
+
+msglist_marked.bg=#6c71c4
+msglist_marked.fg=#fdf6e3
+msglist_flagged.fg=#859900
+msglist_flagged.bold=true
+
+msglist_unread.fg=#268bd2
+
+msglist_pill.reverse=true
+
+statusline_default.fg=#586e75
+statusline_default.bg=#eee8d5
+statusline_error.fg=#fdf6e3
+statusline_error.bg=#dc322f
+
+tab.fg=#586e75
+tab.bg=#eee8d5
+tab.selected.bg=#268bd2
+tab.selected.fg=#fdf6e3
+
+dirlist_unread.fg=#268bd2
+dirlist_recent.fg=#268bd2
+
+part_*.fg=#586e75
+part_mimetype.fg=#268bd2
+part_*.selected.fg=#fdf6e3
+part_filename.selected.bold=true
+
+[viewer]
+*.default=true
+*.normal=true
+url.underline=true
+header.bold=true
+signature.dim=true
+diff_meta.bold=true
+diff_chunk.dim=true
+diff_add.fg=2
+diff_del.fg=1
+diff_whitespace.bg=1
+quote_*.fg=6
+quote_*.dim=true
+quote_1.dim=false
+code.fg=4
